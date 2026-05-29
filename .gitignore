@@ -1,0 +1,142 @@
+# permafrost-path .gitignore
+# started from github template, heavily modified — Sven keeps committing node_modules again
+# last cleaned up 2025-11-03, probably needs another pass
+
+# === secrets / env ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yml
+secrets.yaml
+config/secrets.rb
+config/database.yml
+infrastructure/terraform.tfvars
+# Fatima said to add this after the incident
+credentials.json
+service_account*.json
+*_service_account.json
+
+# === OS garbage ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+# waarom bestaat dit bestand überhaupt
+.AppleDouble
+.LSOverride
+
+# === editors ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+# niet committen, Tomasz
+*.iml
+
+# === node ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.yarn/cache
+.yarn/unplugged
+dist/
+build/
+.next/
+.nuxt/
+
+# === python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+dist/
+*.so
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+# я не понимаю почему это нужно но без этого всё ломается
+htmlcov/
+.coverage
+.coverage.*
+
+# === terraform / infra ===
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraformrc
+terraform.rc
+# TODO: ask Dmitri about the state backend before we migrate this — blocked since April
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# === go ===
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+permafrost-path-server
+permafrost-path-cli
+vendor/
+
+# === java / kotlin ===
+target/
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# === logs / tmp ===
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
+.cache/
+# CR-2291: clean up the sensor dump files before prod push
+sensor_dumps/
+ground_temp_raw/
+*_raw_export.csv
+
+# === docker ===
+.docker/
+docker-compose.override.yml
+
+# === misc project stuff ===
+coverage/
+.nyc_output/
+*.local
+data/raw/
+data/processed/
+# 这个文件夹里有些奇怪的东西，先不要碰 - see #441
+simulation_outputs/
+model_checkpoints/
+*.h5
+*.pkl
